@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Skins</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <div class="coin-display">💰 <span id="coinCount">0</span></div>
+    <div class="menu-container">
+        <h1>Choose Skin</h1>
+        <div>
+            <button id="skin1" disabled>Skin Emas (Butuh 50 koin)</button>
+        </div>
+        <br>
+        <button onclick="window.location.href='index.html'">Back</button>
+    </div>
+
+    <script>
+        let coins = parseInt(localStorage.getItem("coins") || 0);
+        document.getElementById("coinCount").innerText = coins;
+
+        let skinBtn = document.getElementById("skin1");
+        if (coins >= 50) {
+            skinBtn.disabled = false;
+            skinBtn.innerText = "Unlock Skin Emas";
+            skinBtn.onclick = function() {
+                alert("Skin Emas Unlocked!");
+                localStorage.setItem("skin", "gold");
+            };
+        }
+    </script>
+</body>
+</html>

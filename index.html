@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game Menu</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <div class="coin-display">💰 <span id="coinCount">0</span></div>
+    <div class="menu-container">
+        <h1>🐍 Snake Game</h1>
+        <button onclick="window.location.href='game.html'">Play</button>
+        <button onclick="window.location.href='skin.html'">Skin</button>
+    </div>
+    <script>
+        // Tampilkan jumlah koin dari localStorage
+        document.getElementById("coinCount").innerText = localStorage.getItem("coins") || 0;
+    </script>
+</body>
+</html>
